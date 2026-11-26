@@ -36,3 +36,5 @@ Inside Google AI Studio (where JDK/Maven are not installed), `server.ts` serves 
 - [Live Defense Guide (15-Minute Walkthrough)](docs/LIVE-DEFENSE-GUIDE.md)
 - [Project Status](PROJECT-STATUS.md)
 - [AI Usage Log](AI-USAGE-LOG.md)
+## Live Cheak
+https://pharmasync-aovinondon-1231.ai.studio
