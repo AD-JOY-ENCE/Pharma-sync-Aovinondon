@@ -1,0 +1,6 @@
+{
+  "name": "PharmaSync",
+  "description": "Offline-First Inventory and Point of Sale for Pharmacy Chains — Head Office & Multi-Branch Distributed System",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

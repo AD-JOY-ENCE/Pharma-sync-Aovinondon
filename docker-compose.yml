@@ -1,0 +1,137 @@
+# PharmaSync One-Command Deployment (C1)
+# Sized for an 8 GB RAM workstation: PostgreSQL + Head Office + 3 Branch POS instances + Frontend
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pharmasync-postgres
+    environment:
+      POSTGRES_DB: ${HO_DB_NAME:-pharmasync_ho}
+      POSTGRES_USER: ${HO_DB_USER:-pharmasync}
+      POSTGRES_PASSWORD: ${HO_DB_PASSWORD:-pharmasync_dev_pass}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${HO_DB_USER:-pharmasync}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  head-office:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/head-office.Dockerfile
+    container_name: pharmasync-head-office
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-demo}
+      HO_SERVER_PORT: 8080
+      HO_DB_HOST: postgres
+      HO_DB_PORT: 5432
+      HO_DB_NAME: ${HO_DB_NAME:-pharmasync_ho}
+      HO_DB_USER: ${HO_DB_USER:-pharmasync}
+      HO_DB_PASSWORD: ${HO_DB_PASSWORD:-pharmasync_dev_pass}
+      HO_JWT_SECRET: ${HO_JWT_SECRET:-pharmasync_local_dev_jwt_secret_minimum_32_bytes}
+    ports:
+      - "8080:8080"
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+
+  branch-1:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/branch-pos.Dockerfile
+    container_name: pharmasync-branch-1
+    depends_on:
+      - head-office
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-demo}
+      BRANCH_PORT: 8081
+      BRANCH_ID: BR-001
+      BRANCH_DEVICE_ID: POS-BR001-01
+      BRANCH_DEVICE_TOKEN: ${BRANCH_1_DEVICE_TOKEN:-dev-token-br001}
+      BRANCH_DB_PATH: /data/branch/pharmasync-branch
+      HEAD_OFFICE_BASE_URL: http://head-office:8080
+    volumes:
+      - branch1_h2:/data/branch
+    ports:
+      - "8081:8081"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  branch-2:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/branch-pos.Dockerfile
+    container_name: pharmasync-branch-2
+    depends_on:
+      - head-office
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-demo}
+      BRANCH_PORT: 8082
+      BRANCH_ID: BR-002
+      BRANCH_DEVICE_ID: POS-BR002-01
+      BRANCH_DEVICE_TOKEN: ${BRANCH_2_DEVICE_TOKEN:-dev-token-br002}
+      BRANCH_DB_PATH: /data/branch/pharmasync-branch
+      HEAD_OFFICE_BASE_URL: http://head-office:8080
+    volumes:
+      - branch2_h2:/data/branch
+    ports:
+      - "8082:8082"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  branch-3:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/branch-pos.Dockerfile
+    container_name: pharmasync-branch-3
+    depends_on:
+      - head-office
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-demo}
+      BRANCH_PORT: 8083
+      BRANCH_ID: BR-003
+      BRANCH_DEVICE_ID: POS-BR003-01
+      BRANCH_DEVICE_TOKEN: ${BRANCH_3_DEVICE_TOKEN:-dev-token-br003}
+      BRANCH_DB_PATH: /data/branch/pharmasync-branch
+      HEAD_OFFICE_BASE_URL: http://head-office:8080
+    volumes:
+      - branch3_h2:/data/branch
+    ports:
+      - "8083:8083"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  frontend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/frontend.Dockerfile
+    container_name: pharmasync-frontend
+    depends_on:
+      - head-office
+    ports:
+      - "3000:80"
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+
+volumes:
+  pg_data:
+  branch1_h2:
+  branch2_h2:
+  branch3_h2:

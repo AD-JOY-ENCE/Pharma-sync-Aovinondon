@@ -1,0 +1,42 @@
+server:
+  port: ${HO_SERVER_PORT:8080}
+  compression:
+    enabled: true
+    min-response-size: 512
+
+spring:
+  application:
+    name: pharmasync-head-office
+  datasource:
+    url: jdbc:postgresql://${HO_DB_HOST:localhost}:${HO_DB_PORT:5432}/${HO_DB_NAME:pharmasync_ho}
+    username: ${HO_DB_USER:pharmasync}
+    password: ${HO_DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+pharmasync:
+  security:
+    jwt-secret: ${HO_JWT_SECRET:}
+    token-ttl-minutes: 480
+  sync:
+    max-batch-size: ${SYNC_BATCH_SIZE:100}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  structured:
+    format:
+      console: ecs

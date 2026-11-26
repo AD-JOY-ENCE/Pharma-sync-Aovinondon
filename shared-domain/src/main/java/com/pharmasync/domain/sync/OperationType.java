@@ -1,0 +1,12 @@
+package com.pharmasync.domain.sync;
+
+public enum OperationType {
+    SALE_COMPLETED,
+    SALE_RETURNED,
+    STOCK_RECEIVED,
+    STOCK_ADJUSTED,
+    STOCK_COUNT_RECORDED,
+    TRANSFER_DISPATCHED,
+    TRANSFER_RECEIVED,
+    RECALL_ACKNOWLEDGED
+}

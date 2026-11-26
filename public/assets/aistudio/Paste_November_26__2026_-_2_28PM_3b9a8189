@@ -1,0 +1,1318 @@
+# MASTER DEVELOPMENT PROMPT — PHARMASYNC
+
+Act as a senior Java Spring Boot software architect, full-stack developer, database engineer, distributed systems engineer, professional UI/UX designer, security engineer, and QA automation specialist.
+
+Your mission is to build a complete, functional, academically compliant software engineering project, not merely a visual prototype.
+
+## 1. PROJECT INFORMATION
+
+Project Name: PharmaSync
+
+Full Title: PharmaSync — Offline-First Inventory and Point of Sale for Pharmacy Chains
+
+Course: CSE 444 — Software Architecture and Design Patterns
+
+Project Type: University Spring Boot Course Project
+
+Tagline: Connected Pharmacy Management. Even When Offline.
+
+PharmaSync is a centralized inventory management system with independently operating pharmacy branches. The branches must continue selling medicines, managing inventory, receiving stock, processing returns, and recording transactions when internet connectivity is unavailable.
+
+When connectivity returns, all operations must synchronize with the head office without losing or duplicating sales.
+
+The project must satisfy all functional requirements FR1–FR10, quality attributes QA1–QA5, and common course requirements C1–C12.
+
+## 2. NON-NEGOTIABLE DEVELOPMENT RULES
+
+- Build real, functional application features.
+- Do not create decorative buttons or non-functional pages.
+- Do not use fake API responses in production mode.
+- Do not hardcode dashboard statistics.
+- Never fabricate test results or performance measurements.
+- Do not remove existing working features while implementing new ones.
+- Maintain clean, modular, readable, and maintainable source code.
+- Use free and open-source technologies.
+- No paid cloud services.
+- No paid API keys.
+- No Firebase or Supabase as the authoritative database.
+- Do not integrate Gemini API into the application's runtime.
+- The finished application must operate independently of Google AI Studio.
+- All application source code must be exportable to GitHub or downloadable as a complete project.
+- Clearly distinguish preview simulation from actual backend functionality.
+
+Google AI Studio may use React and Node.js for its preview environment. However, Node.js must not replace the mandatory Java Spring Boot backend.
+
+Generate the actual Java project files alongside the frontend wherever the workspace supports them. If Java execution is unavailable in Google AI Studio, prepare the complete source code and local execution instructions for VS Code.
+
+Never claim that unexecuted Java code has passed testing.
+
+## 3. MANDATORY TECHNOLOGY STACK
+
+### Backend
+
+- Java 21 LTS
+- Spring Boot 4.x
+- Maven multi-module architecture
+- Spring MVC
+- Spring Data JPA
+- Spring Security
+- Bean Validation
+- Spring Boot Actuator
+- Micrometer
+- Spring RestClient
+- springdoc OpenAPI
+- Structured JSON logging
+- Environment-based configuration
+
+Choose mutually compatible dependency versions.
+
+### Frontend
+
+- React
+- TypeScript
+- Tailwind CSS
+- React Router
+- TanStack Query where useful
+- Recharts
+- Lucide icons
+- Reusable components
+- Accessible forms and dialogs
+
+Use a locally hosted React SPA with an MVVM-style structure for the branch counter interface.
+
+The production frontend must communicate with Spring Boot APIs and be served locally without depending on internet-hosted assets.
+
+### Database
+
+Head Office:
+
+- PostgreSQL
+- Relational database design
+- Database migrations
+- Transactional consistency
+
+Branch:
+
+- Embedded, file-based H2 database
+- Local inventory persistence
+- Local operation log
+- Durable synchronization outbox
+- Local sales and prescription records
+
+Do not use an in-memory database for production branch data.
+
+### Testing
+
+- JUnit 5
+- Mockito
+- Spring Boot slice tests
+- Testcontainers
+- ArchUnit or Spring Modulith
+- k6 or Gatling
+- Frontend unit and interaction tests
+
+### Deployment
+
+- Docker
+- Docker Compose
+- Git
+- GitHub
+- Maven Wrapper
+
+The entire system must run using one Docker Compose command on a computer with 8 GB RAM.
+
+## 4. PROJECT STRUCTURE
+
+Create a clean monorepo using this structure:
+
+    PharmaSync/
+    ├── pom.xml
+    ├── mvnw
+    ├── mvnw.cmd
+    ├── shared-domain/
+    ├── head-office/
+    ├── branch-pos/
+    ├── frontend/
+    │   ├── src/
+    │   │   ├── components/
+    │   │   ├── layouts/
+    │   │   ├── pages/
+    │   │   ├── features/
+    │   │   ├── hooks/
+    │   │   ├── services/
+    │   │   ├── view-models/
+    │   │   ├── types/
+    │   │   └── utils/
+    │   └── package.json
+    ├── infrastructure/
+    ├── tests/
+    │   ├── performance/
+    │   ├── synchronization/
+    │   └── fault-injection/
+    ├── docs/
+    │   ├── architecture/
+    │   ├── diagrams/
+    │   ├── adr/
+    │   ├── quality-attributes/
+    │   ├── design-patterns/
+    │   └── evidence/
+    ├── .github/workflows/
+    ├── docker-compose.yml
+    ├── .env.example
+    ├── .gitignore
+    ├── AI-USAGE-LOG.md
+    ├── PROJECT-STATUS.md
+    └── README.md
+
+The Spring Boot system must contain exactly two application types:
+
+1. Head Office Application
+2. Branch POS Application
+
+Run three independent instances of the Branch POS Application for the multi-branch demonstration.
+
+The shared-domain module must contain carefully selected shared domain models, contracts, identifiers, operations, and reusable business rules.
+
+Head-office-specific and branch-specific infrastructure must remain separated.
+
+## 5. PROFESSIONAL UI/UX DESIGN
+
+Create a polished, handcrafted enterprise pharmacy management platform.
+
+The design must not look like a generic AI-generated dashboard or a basic university CRUD project.
+
+Design direction:
+
+- Premium healthcare SaaS aesthetic
+- White and soft-gray backgrounds
+- Deep emerald, muted teal, and navy-blue accents
+- Professional typography using Inter or an equivalent locally available font
+- Collapsible sidebar
+- Compact top navigation
+- Breadcrumb navigation
+- Global search
+- Notification center
+- Profile dropdown
+- Dark and light theme support
+- Consistent spacing
+- Lucide icons
+- Beautiful and readable data tables
+- Meaningful charts and analytical dashboards
+- Responsive desktop, laptop, and tablet layouts
+- Accessible color contrast
+- Smooth but subtle animations
+
+Avoid:
+
+- Excessive gradients
+- Oversized rounded cards
+- Unnecessary illustrations
+- Excessive whitespace
+- Emoji-based navigation icons
+- Decorative charts with fake numbers
+- Repetitive generic AI-generated layouts
+
+The POS interface must prioritize speed, clarity, keyboard navigation, and efficient checkout.
+
+## 6. USER ROLES AND AUTHENTICATION
+
+Implement the following roles:
+
+### Super Admin
+
+- Manage the entire pharmacy chain.
+- Manage branches and users.
+- Configure permissions.
+- Monitor all system operations.
+
+### Head Office Manager
+
+- Manage the master medicine catalogue.
+- Manage regional prices.
+- Manage batch recalls.
+- Monitor branch inventory.
+- Manage stock transfers.
+- Review reports and synchronization conflicts.
+
+### Branch Manager
+
+- Manage local inventory.
+- Receive stock.
+- Perform stock counts.
+- Manage local staff.
+- Review sales and transfers.
+- Monitor synchronization.
+
+### Pharmacist / Cashier
+
+- Search and scan medicines.
+- Complete sales.
+- Record prescription information.
+- Process returns.
+- Generate receipts.
+
+Implement:
+
+- Login page
+- Logout
+- Password hashing
+- Role-based access control
+- Server-side authorization
+- Branch-specific access restrictions
+- Protected routes
+- Local branch authentication during offline operation
+- Separate branch-device authentication for synchronization APIs
+
+A demo account selector may be provided only in clearly labeled preview mode.
+
+Never rely exclusively on frontend authorization.
+
+## 7. HEAD OFFICE PORTAL
+
+Create the following fully functional pages:
+
+1. Overview Dashboard
+2. Medicine Catalogue
+3. Branch Management
+4. Global Inventory
+5. Batch Management
+6. Expiry Management
+7. Regional Pricing
+8. Stock Transfers
+9. Medicine Recalls
+10. Reorder Recommendations
+11. Sales Reports
+12. Synchronization Monitor
+13. Conflict Resolution
+14. Audit Logs
+15. User Management
+16. Settings
+
+### Head Office Dashboard
+
+Display real calculated metrics:
+
+- Total branches
+- Online and offline branches
+- Total medicines
+- Total stock quantity
+- Total inventory valuation
+- Today's sales
+- Monthly sales
+- Low-stock products
+- Expired batches
+- Expiring-within-90-days stock value
+- Active recalls
+- Pending transfers
+- Pending synchronization operations
+- Last synchronization time per branch
+
+Include charts for:
+
+- Daily and monthly sales
+- Sales by branch
+- Inventory valuation by branch
+- Expiry risk
+- Top-selling medicines
+- Synchronization health
+- Stock availability
+
+Allow users to drill down into branch, medicine, batch, and transaction details.
+
+## 8. BRANCH PORTAL
+
+Create the following functional pages:
+
+1. Branch Dashboard
+2. Point of Sale
+3. Local Inventory
+4. Medicine Batches
+5. Stock Receiving
+6. Stock Counts
+7. Sales Returns
+8. Stock Transfers
+9. Prescription Register
+10. Expiry Alerts
+11. Medicine Recalls
+12. Sync Center
+13. Sales History
+14. Reports
+15. Settings
+
+Every branch must operate independently using its local Spring Boot application and persistent database.
+
+## 9. FUNCTIONAL REQUIREMENTS
+
+### FR1 — Medicine Catalogue
+
+Implement medicine management with:
+
+- Generic name
+- Brand name
+- Strength
+- Dosage form
+- Manufacturer
+- Category
+- Barcode
+- SKU
+- Prescription-only flag
+- Active or inactive status
+- Regional price lists
+- Pack hierarchy
+
+Support:
+
+- Box
+- Strip
+- Tablet
+
+Implement configurable unit conversions.
+
+For example:
+
+1 Box = 10 Strips
+
+1 Strip = 10 Tablets
+
+Therefore, 1 Box = 100 Tablets.
+
+Store inventory in consistent base units.
+
+Head office controls the catalogue and regional pricing. Versioned catalogue and price updates flow from head office to branches.
+
+### FR2 — Batch Inventory and Expiry Management
+
+Every stock unit must belong to a batch with an expiry date.
+
+Batch information:
+
+- Batch ID
+- Batch number
+- Medicine
+- Manufacturing date
+- Expiry date
+- Branch
+- Supplier
+- Received quantity
+- Available quantity
+- Purchase price
+- Selling price
+- Batch status
+
+Implement First-Expiry-First-Out (FEFO) as the default stock-picking strategy.
+
+When a sale requires more stock than one batch contains, allocate the remaining quantity from the next eligible batch.
+
+Expired and recalled stock must never be selected for new eligible sales. Recall enforcement applies once the branch knows about the recall.
+
+Quarantined stock must also be unavailable for sale.
+
+Provide reports of batches expiring within 90 days for discounting or return.
+
+Use clearly defined batch states:
+
+- Active
+- Quarantined
+- Recalled
+- Expired
+
+Revalidate expiry and stock eligibility on the backend during checkout, not only in the UI.
+
+### FR3 — Offline Point of Sale
+
+Build a premium, professional POS screen with:
+
+- Medicine search
+- Barcode search
+- USB barcode scanner keyboard input
+- Medicine category filters
+- Product availability
+- Cart management
+- Quantity and unit selection
+- FEFO batch allocation
+- Discount support
+- Checkout
+- Payment recording
+- Printable receipt
+- Sales history
+- Sales returns
+- Stock receiving
+- Stock counting
+
+The POS must remain functional when the connection to head office is unavailable.
+
+Store sales locally in the embedded branch database.
+
+Save the sale, inventory deductions, prescription record when required, and synchronization operation atomically in the same local transaction.
+
+Use unique sale IDs and operation IDs.
+
+Prevent duplicated checkout when a user clicks the checkout button multiple times.
+
+Use decimal-safe monetary calculations, such as Java BigDecimal.
+
+Maintain 72-hour offline operation capability while the branch computer remains powered.
+
+### FR4 — Synchronization Engine
+
+Implement a real operation-based synchronization architecture.
+
+Do not synchronize by blindly overwriting database rows.
+
+Each operation must include:
+
+- Unique operation ID
+- Branch ID
+- Device ID
+- Operation type
+- Entity ID
+- Operation payload
+- Logical clock or sequence
+- Creation timestamp
+- Schema version
+- Synchronization status
+- Acknowledgment information
+
+Implement:
+
+- Persistent outbox
+- Idempotent central operation processing
+- Unique database constraints for deduplication
+- Durable acknowledgment checkpoints
+- Exponential retry backoff
+- Resumable batch synchronization
+- Operation ordering
+- Deterministic replay
+- Head-office-to-branch catalogue updates
+- Head-office-to-branch price updates
+- Head-office-to-branch recall updates
+
+Acknowledgment must only occur after successful durable processing.
+
+Handle the case where the central server successfully processes an operation but the acknowledgment is lost.
+
+Already acknowledged operations must not be resent during resumed synchronization.
+
+Use scheduled synchronization and Spring RestClient.
+
+### FR5 — Deterministic Conflict Resolution
+
+Implement documented conflict-resolution strategies.
+
+Scenario 1: Outdated price.
+
+When a branch sells at an old price while disconnected:
+
+- Preserve the completed sale.
+- Preserve the actual amount paid.
+- Record the central price difference.
+- Create an audit entry.
+
+Scenario 2: Negative stock after synchronization.
+
+If concurrent operations cause the reconciled stock balance to become negative:
+
+- Do not silently discard valid operations.
+- Flag the negative stock condition.
+- Automatically create a stock-count task.
+- Record the discrepancy for investigation.
+- Prevent new local sales from unavailable stock.
+
+Scenario 3: Recall while a branch is offline.
+
+- Preserve already completed sales.
+- Block future sales after the branch receives the recall.
+- Identify and report sales made after the official recall time.
+
+Implement deterministic outcomes using logical ordering and stable tie-breaking rules.
+
+Document all conflict-resolution decisions and provide an audit trail.
+
+### FR6 — Stock Transfers
+
+Implement branch-to-branch stock transfers.
+
+Transfer states:
+
+- Draft
+- Dispatched
+- In Transit
+- Received
+
+Track:
+
+- Sending branch
+- Receiving branch
+- Medicine
+- Batch
+- Dispatched quantity
+- Received quantity
+- Dispatch date
+- Receipt date
+- Transfer status
+- Quantity discrepancy
+
+Prevent duplicate dispatch and duplicate receipt.
+
+Preserve stock in transit.
+
+Flag discrepancies when the received quantity differs from the dispatched quantity.
+
+Do not silently overwrite dispatched quantities.
+
+Make the operation replay-safe and transactionally consistent.
+
+### FR7 — Medicine Recalls
+
+Head office can recall a specific medicine batch.
+
+Record:
+
+- Batch
+- Recall reason
+- Official recall timestamp
+- Affected branches
+- Quantity on hand
+- Branch acknowledgment status
+- Post-recall sales
+
+When a branch receives a recall:
+
+- Persist the recall locally.
+- Block the batch from future sales.
+- Revalidate any affected open shopping cart.
+- Update synchronization acknowledgment.
+- Display a recall warning.
+
+Create a recall report showing affected stock at each branch and sales completed after the official recall time.
+
+Use the recall timestamp carefully and document clock-skew handling.
+
+### FR8 — Prescription-Only Sales
+
+Prescription-only medicines must require:
+
+- Prescriber registration number
+- Patient name
+- Prescription date
+
+Prevent checkout when any required prescription information is missing or invalid.
+
+Link the prescription record to the sale.
+
+Create a searchable prescription register.
+
+Use fictional patient information in demo data.
+
+Restrict prescription records to authorized users and avoid exposing patient data in application logs.
+
+### FR9 — Reorder Recommendations
+
+Calculate reorder suggestions for each medicine at each branch.
+
+Use:
+
+- Average daily sales over the previous 30 days
+- Supplier lead time
+- Safety stock
+- Available stock
+- Relevant outstanding incoming stock, where applicable
+
+Implement a transparent calculation.
+
+Reorder Point = Average Daily Sales × Supplier Lead Time + Safety Stock
+
+Suggested Reorder Quantity = Maximum of zero and the difference between Reorder Point and Inventory Position.
+
+Define Inventory Position explicitly and prevent double-counting incoming stock.
+
+Display the calculation and recommendation reason.
+
+Flag low-stock medicines and medicines requiring urgent reordering.
+
+### FR10 — Head Office Dashboard
+
+Provide consolidated inventory and operational visibility.
+
+Head office must be able to view:
+
+- Stock by product
+- Stock by batch
+- Stock by branch
+- Last synchronization time per branch
+- Pending operations per branch, based on the latest known status
+- Value of stock expiring within 90 days
+
+Clearly identify outdated information from disconnected branches.
+
+## 10. DISTRIBUTED SYSTEM ARCHITECTURE
+
+Use an offline-first architecture.
+
+Head Office:
+
+- Spring Boot REST APIs
+- PostgreSQL
+- Central catalogue
+- Central synchronization engine
+- Recall management
+- Pricing management
+- Reporting
+
+Branch POS:
+
+- Independent Spring Boot instance
+- Embedded H2 database
+- Local frontend
+- Local authentication
+- Local inventory
+- Local transaction processing
+- Background synchronization
+- Persistent operation queue
+
+Shared Domain:
+
+- Shared operation contracts
+- Domain identifiers
+- Business rules where appropriate
+- Shared validation and data contracts
+
+Follow the CAP theorem trade-off:
+
+During a network partition, branch operations prioritize availability over immediate global consistency.
+
+After reconnection, synchronization and deterministic conflict resolution must produce eventual convergence.
+
+Document this decision and its safety limitations.
+
+Never claim strong global consistency while branches are disconnected.
+
+## 11. SYNCHRONIZATION CENTER
+
+Create an attractive and functional synchronization dashboard showing:
+
+- ONLINE
+- OFFLINE
+- SYNCING
+- SYNC ERROR
+- Last successful sync
+- Pending operations
+- Acknowledged operations
+- Failed operations
+- Upload progress
+- Download progress
+- Retry count
+- Synchronization history
+- Conflicts
+- Received central updates
+
+Provide demonstration controls for:
+
+- Disconnect Branch 1
+- Disconnect Branch 2
+- Disconnect Branch 3
+- Reconnect a branch
+- Generate offline sales
+- Interrupt synchronization
+- Resume synchronization
+- Simulate central price changes
+- Simulate medicine recalls
+- Simulate stock transfer discrepancies
+
+Clearly label simulated scenarios.
+
+Real network-disconnection and bandwidth tests must be performed separately using the actual Spring Boot applications.
+
+## 12. REQUIRED DESIGN PATTERNS
+
+Implement the following patterns in actual Java code.
+
+### Command Pattern
+
+Represent sales, stock receipts, adjustments, transfers, and other synchronized changes as operations or commands.
+
+### Strategy Pattern
+
+Implement:
+
+- FEFO batch-picking strategy
+- Deterministic conflict-resolution strategies
+
+### State Pattern
+
+Implement:
+
+- Batch lifecycle
+- Valid batch-state transitions
+
+Use appropriate state-transition handling for transfers as well.
+
+### Composite Pattern
+
+Implement the medicine packaging hierarchy:
+
+Box → Strip → Tablet.
+
+### Observer Pattern
+
+Implement notifications for:
+
+- Central price updates
+- Batch recalls
+
+Notifications must integrate with durable synchronization where necessary.
+
+### Repository Pattern
+
+Abstract persistence behind suitable repository interfaces.
+
+### Unit of Work Pattern
+
+Use Spring transactions and persistence-context boundaries to ensure atomic business operations.
+
+### Adapter Pattern
+
+Implement adapters for:
+
+- Barcode scanner
+- Receipt printer
+
+Provide mock hardware adapters for academic demonstration.
+
+For every pattern, document:
+
+- Pattern name
+- Requirement served
+- Participating Java classes
+- UML diagram
+- Reason for selection
+- Alternative rejected
+- Trade-offs
+
+Do not add meaningless design patterns only for obtaining marks.
+
+## 13. QUALITY ATTRIBUTE REQUIREMENTS
+
+### QA1 — Offline Continuity
+
+Test:
+
+- 72 simulated offline hours
+- 5,000 sales
+- Reconnection
+- Complete synchronization within five minutes
+- Zero lost sales
+- Zero duplicated sales
+
+Use a controllable application clock for the simulation.
+
+### QA2 — Convergence
+
+Run a randomized test involving:
+
+- Three branches
+- Random network disconnections
+- Sales
+- Stock receiving
+- Stock adjustments
+- Stock transfers
+- Central price changes
+- One or more recalls
+
+After synchronization, all replicas must agree on the relevant batch stock records.
+
+Verify stock reconciliation using:
+
+Opening Stock + Receipts − Sales + Returns + Net Transfers ± Adjustments.
+
+Account explicitly for stock in transit.
+
+### QA3 — Performance
+
+Measure:
+
+- Five-item checkout under 300 milliseconds at p95.
+- Barcode lookup under 50 milliseconds.
+- Online and offline operation.
+
+Record actual measurement results.
+
+### QA4 — Safety
+
+Verify:
+
+- Zero expired-batch sales.
+- Zero recalled-batch sales after the branch's first synchronization following the recall.
+- Zero prescription-only sales without the required record.
+
+Include automated negative tests that deliberately attempt forbidden sales.
+
+### QA5 — Low Bandwidth Synchronization
+
+Test:
+
+- 800 sales
+- Connection throttled to 256 kbps
+- Synchronization within 60 seconds
+- Interrupted synchronization
+- Resume without resending acknowledged operations
+
+Use compact payloads, batching, and compression where appropriate.
+
+Measure the actual transferred bytes and elapsed time.
+
+Do not claim compliance until the real test passes.
+
+## 14. COMMON COURSE REQUIREMENTS — C1 TO C12
+
+### C1 — Technology Stack
+
+Java 21 or 25, Spring Boot 4.x, Maven or Gradle, and one-command Docker Compose deployment on an 8 GB RAM computer.
+
+No paid cloud services or paid API keys.
+
+### C2 — Configuration
+
+Use:
+
+- Spring profiles
+- Environment variables
+- Typed @ConfigurationProperties
+- Configuration validation
+- .env.example
+- No committed secrets
+
+### C3 — API Quality
+
+Implement:
+
+- OpenAPI documentation using springdoc
+- Spring Security on application endpoints
+- Bean Validation
+- RFC 9457 Problem Details
+- Pagination on every list endpoint
+- Consistent HTTP response codes
+
+### C4 — Observability
+
+Implement:
+
+- Spring Boot Actuator
+- Health endpoint
+- Readiness endpoint
+- Micrometer metrics
+- Structured JSON logging
+- Trace IDs across components
+
+Track checkout duration, sync duration, queue size, retry count, conflicts, and rejected unsafe sales.
+
+### C5 — Automated Testing
+
+Create:
+
+- JUnit 5 unit tests
+- Spring Boot slice tests
+- Integration tests
+- Testcontainers tests
+- Runnable quality-attribute test scripts
+- Performance tests
+- CI workflow running the tests
+
+Do not hide failing tests or disable meaningful assertions.
+
+### C6 — Architecture Tests
+
+Use ArchUnit or Spring Modulith to verify:
+
+- Module boundaries
+- Layer boundaries
+- Dependency rules
+- Separation between branch and head-office infrastructure
+
+### C7 — Architecture Documentation
+
+Create:
+
+- C4 Context Diagram
+- C4 Container Diagram
+- C4 Component Diagram
+- Database ER Diagram
+- Deployment Diagram
+- Synchronization Sequence Diagram
+- Offline Checkout Sequence Diagram
+- Recall Propagation Sequence Diagram
+
+Create at least four Architecture Decision Records.
+
+Each ADR must include:
+
+- Context
+- Options
+- Decision
+- Consequences
+- Measured evidence or honest evidence status
+
+Create a quality-attribute utility tree containing at least eight scenarios.
+
+Perform a mini-ATAM analysis identifying sensitivity points and trade-off points.
+
+### C8 — Pattern Justification
+
+Create a design-pattern documentation table containing:
+
+- Pattern
+- Requirement
+- Participating classes
+- Alternative rejected
+- Justification
+
+### C9 — Evidence Report
+
+Create an evidence report for every quality attribute.
+
+Include:
+
+- Test setup
+- Test script
+- Raw outputs
+- Actual results
+- Charts
+- Pass/fail status
+- Observed failures
+- Changes made in response
+
+Never fabricate evidence.
+
+### C10 — Checkpoint Change Request
+
+Prepare a documented process for implementing instructor-requested changes.
+
+When the instructor issues a change request, implement the actual change and document which existing core files and new components were affected.
+
+Do not invent an instructor request.
+
+### C11 — Process Evidence
+
+Maintain:
+
+- Incremental Git commit history
+- Meaningful commit messages
+- AI usage log
+- Tools used
+- Important prompts
+- Human verification steps
+- At least two genuine cases where AI output was wrong or incomplete, how the problem was discovered, and how it was corrected
+
+Do not fabricate commit history or AI mistakes.
+
+### C12 — Live Defense
+
+Prepare documentation for a 15-minute live defense.
+
+Include:
+
+- Architecture overview
+- Demonstration steps
+- One ADR walkthrough
+- Design-pattern explanation
+- Offline sale demonstration
+- Synchronization demonstration
+- Recall safety demonstration
+- Quality-attribute evidence
+
+Keep the source code organized so a small instructor-requested change can be implemented during the defense.
+
+## 15. DATABASE ENTITIES
+
+Design a normalized relational database with appropriate indexes, foreign keys, constraints, and transactions.
+
+Include:
+
+- User
+- Role
+- Branch
+- BranchDevice
+- Medicine
+- MedicinePack
+- MedicineCategory
+- RegionalPrice
+- Supplier
+- Batch
+- InventoryBalance
+- Sale
+- SaleItem
+- SaleBatchAllocation
+- PaymentRecord
+- Prescription
+- StockReceipt
+- StockReceiptItem
+- StockCount
+- StockAdjustment
+- StockCountTask
+- StockTransfer
+- StockTransferItem
+- MedicineRecall
+- ReorderRecommendation
+- SyncOperation
+- SyncOutbox
+- SyncAcknowledgment
+- SyncCheckpoint
+- SyncConflict
+- AuditLog
+
+Index barcode searches, medicine lookups, branch and batch identifiers, operation IDs, expiry dates, and synchronization status.
+
+Use appropriate concurrency control.
+
+Preserve transaction and inventory history.
+
+Do not allow unexplained manual changes to stock balances.
+
+## 16. REST API DESIGN
+
+Create documented endpoints for:
+
+- Authentication
+- Users
+- Branches
+- Medicines
+- Medicine packaging
+- Batches
+- Inventory
+- Pricing
+- Sales
+- Returns
+- Prescriptions
+- Stock receiving
+- Stock counts
+- Transfers
+- Recalls
+- Reordering
+- Reports
+- Audit logs
+- Synchronization upload
+- Synchronization download
+- Synchronization acknowledgment
+- Synchronization status
+
+Use clear API versioning such as /api/v1.
+
+Create an OpenAPI specification and typed frontend service layer.
+
+Keep mock and production API implementations separate.
+
+## 17. REALISTIC DEMO DATA
+
+Create reproducible synthetic demo data for:
+
+- One head office
+- Three pharmacy branches
+- At least 50 medicines
+- At least 100 medicine batches
+- Multiple suppliers
+- Normal stock
+- Low stock
+- Expired stock
+- Expiring stock
+- Recalled stock
+- Prescription-only medicines
+- Regional prices
+- Sales history
+- Stock transfers
+- Synchronization conflicts
+- Pending operations
+
+Use fictional users and patients.
+
+Provide separate demo and production profiles.
+
+Do not use fabricated demo statistics as evidence of real quality-attribute test results.
+
+## 18. ACADEMIC TESTING DASHBOARD
+
+Create a development-only QA dashboard showing:
+
+- FR1–FR10 implementation status
+- QA1–QA5 testing status
+- C1–C12 compliance status
+- Unit test results
+- Integration test results
+- Architecture test results
+- Performance measurements
+- Synchronization test results
+- Known issues
+
+Allowed statuses:
+
+- Not Started
+- In Progress
+- Implemented
+- Simulated
+- Not Tested
+- Passed
+- Failed
+- Blocked
+
+Use Passed only when actual executable tests have succeeded.
+
+## 19. OUT-OF-SCOPE FEATURES
+
+Do not implement:
+
+- Physical payment terminal integration
+- Government drug-database integration
+- Full accounting
+- Home delivery
+- Native mobile applications
+
+Do not waste development resources on unrelated features.
+
+## 20. IMPLEMENTATION PHASES
+
+Implement the project incrementally.
+
+### Phase 1 — Architecture and Foundation
+
+- Requirement traceability matrix
+- Project structure
+- Maven modules
+- Database design
+- Application shell
+- Design system
+- Login and navigation
+- Head-office and branch dashboards
+
+### Phase 2 — Catalogue and Inventory
+
+- FR1
+- FR2
+- Medicine CRUD
+- Regional pricing
+- Packaging hierarchy
+- Batch management
+- FEFO algorithm
+- Expiry management
+
+### Phase 3 — Local POS
+
+- FR3
+- FR8
+- Branch database
+- Offline authentication
+- Barcode lookup
+- Checkout
+- Prescriptions
+- Receipts
+- Sales returns
+- Stock receiving
+- Stock counts
+
+### Phase 4 — Distributed Synchronization
+
+- FR4
+- FR5
+- Persistent outbox
+- Idempotency
+- Logical clocks
+- Retry and backoff
+- Conflict resolution
+- Resumable synchronization
+
+### Phase 5 — Transfers, Recalls and Analytics
+
+- FR6
+- FR7
+- FR9
+- FR10
+- Stock transfers
+- Recall propagation
+- Reorder suggestions
+- Central reports
+- Multi-branch dashboards
+
+### Phase 6 — Security and Architecture
+
+- Spring Security
+- API validation
+- OpenAPI
+- Architecture tests
+- Observability
+- Design-pattern verification
+
+### Phase 7 — Testing and Deployment
+
+- Automated tests
+- Offline continuity test
+- Convergence test
+- Performance test
+- Safety test
+- Low-bandwidth test
+- Docker Compose
+- CI
+
+### Phase 8 — Documentation and Final Review
+
+- C4 diagrams
+- UML diagrams
+- ADRs
+- Utility tree
+- Mini-ATAM
+- Evidence reports
+- AI usage log
+- README
+- Live defense guide
+- Final requirement compliance review
+
+## 21. DEVELOPMENT WORKFLOW
+
+At the end of each phase:
+
+1. Review the existing project files.
+2. Verify implemented features.
+3. Run all tests supported by the current environment.
+4. Fix detected errors.
+5. Update PROJECT-STATUS.md.
+6. Update the requirement traceability matrix.
+7. Record limitations and untested features.
+8. List the files created or modified.
+9. Document the next phase.
+10. Preserve all previous working functionality.
+
+When working under limited AI usage quotas:
+
+- Make targeted changes.
+- Avoid rewriting the entire project unnecessarily.
+- Reuse existing components.
+- Prioritize mandatory requirements.
+- Do not generate excessive explanatory text instead of source code.
+- Maintain persistent project documentation so work can resume without repeating the entire specification.
+
+## 22. FINAL ACCEPTANCE CRITERIA
+
+The project is complete only when:
+
+- Both Spring Boot application types exist.
+- Head office and three branch instances can run independently.
+- The frontend is connected to the actual Java backend.
+- Branches can complete sales offline.
+- Local data survives application restarts.
+- Synchronization is idempotent and resumable.
+- Stock converges after reconnection.
+- Expired and known recalled medicines cannot be sold.
+- Prescription requirements are enforced.
+- All FR1–FR10 features are implemented.
+- All QA1–QA5 tests are executed and honestly reported.
+- All applicable C1–C12 deliverables are prepared.
+- Docker Compose works locally.
+- The source code is exportable.
+- No paid service is required.
+
+Start now.
+
+First create the project architecture, requirement traceability matrix, project status document, source-code structure, professional design system, authentication interface, head-office dashboard, and branch portal.
+
+Implement Phase 1 before moving to the subsequent phases.
+
+Write actual project files. Do not stop after providing a theoretical explanation or a development plan.
+
+Preserve this master specification in the project's documentation and refer to it throughout development.
